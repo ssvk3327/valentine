@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Poppins", system-ui, sans-serif;
+
+      /* background image only */
+      background-image: url("background.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      overflow: hidden;
+      color: white;
+    }
+
+    /* dark overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: -2;
+    }
+
+    h1 {
+      position: fixed;
+      top: 15%;
+      width: 100%;
+      text-align: center;
+      font-size: 2.5rem;
+      z-index: 2;
+    }
+
+    button {
+      position: absolute;
+      padding: 14px 28px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      user-select: none;
+      transition: left 0.08s linear, top 0.08s linear, transform 0.08s linear;
+      z-index: 2;
+    }
+
+    #yes {
+      background: #ff77b7;
+      color: white;
+      left: 35%;
+      top: 35%;
+    }
+
+    #no {
+      background: #ff3b3b;
+      color: white;
+      left: 55%;
+      top: 35%;
+    }
+
+    /* 💥 heart explosion */
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: explode 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* 🌧️ raining hearts */
+    .rain-heart {
+      position: fixed;
+      top: -30px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <button id="yes">💖 Yes</button>
+  <button id="no">❌ No</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    /* 😈 ESCAPING NO */
+    function moveNo() {
+      const rect = noBtn.getBoundingClientRect();
+      const x = Math.random() * (window.innerWidth - rect.width);
+      const y = Math.random() * (window.innerHeight - rect.height);
+      const rot = Math.random() * 360;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = `rotate(${rot}deg) scale(0.9)`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", e => {
+      e.preventDefault();
+      moveNo();
+    });
+
+    /* 💥 HEART EXPLOSION */
+    function heartExplosion(x, y) {
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💖";
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--x", (Math.random() - 0.5) * 300 + "px");
+        h.style.setProperty("--y", (Math.random() - 0.5) * 300 + "px");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    }
+
+    /* 🌧️ RAINING HEARTS */
+    function rainHeart() {
+      const h = document.createElement("div");
+      h.className = "rain-heart";
+      h.textContent = "💗";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = Math.random() * 20 + 14 + "px";
+      h.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+    setInterval(rainHeart, 250);
+
+    /* 💖 YES CLICK */
+    yesBtn.addEventListener("click", () => {
+      const r = yesBtn.getBoundingClientRect();
+      heartExplosion(r.left + r.width / 2, r.top + r.height / 2);
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style="
+            position:absolute;
+            top:12%;
+            left:50%;
+            transform:translateX(-50%);
+            font-size:3rem;
+            text-align:center;
+            width:100%;
+            color:white;">
+            YAYYY 💕🥰<br/>You're my Valentine 💌
+          </div>
+        `;
+      }, 700);
+    });
+  </script>
+
+</body>
+</html>
